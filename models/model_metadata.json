@@ -1,0 +1,198 @@
+{
+  "dataset": "OSMI Mental Health in Tech Survey (2014)",
+  "rows_raw": 1259,
+  "rows_cleaned": 1246,
+  "train_rows": 996,
+  "test_rows": 250,
+  "random_state": 42,
+  "score_building_columns": [
+    "treatment",
+    "family_history",
+    "mental_health_consequence",
+    "obs_consequence",
+    "mental_vs_physical"
+  ],
+  "score_weights": {
+    "treatment": {
+      "No": 0.0,
+      "Yes": 3.0
+    },
+    "family_history": {
+      "No": 0.0,
+      "Yes": 2.0
+    },
+    "mental_health_consequence": {
+      "No": 0.0,
+      "Maybe": 1.0,
+      "Yes": 2.0
+    },
+    "obs_consequence": {
+      "No": 0.0,
+      "Yes": 1.5
+    },
+    "mental_vs_physical": {
+      "Yes": 0.0,
+      "Don't know": 0.75,
+      "No": 1.5
+    }
+  },
+  "risk_labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "kept_features": [
+    "Age",
+    "work_interfere",
+    "no_employees",
+    "leave",
+    "benefits",
+    "care_options",
+    "seek_help",
+    "anonymity",
+    "phys_health_consequence",
+    "coworkers",
+    "supervisor",
+    "mental_health_interview",
+    "phys_health_interview",
+    "Gender",
+    "Country",
+    "tech_company"
+  ],
+  "dropped_features": [
+    "wellness_program",
+    "self_employed",
+    "remote_work"
+  ],
+  "feature_categories": {
+    "work_interfere": [
+      "Never",
+      "Unknown",
+      "Rarely",
+      "Sometimes",
+      "Often"
+    ],
+    "no_employees": [
+      "1-5",
+      "6-25",
+      "26-100",
+      "100-500",
+      "500-1000",
+      "More than 1000"
+    ],
+    "leave": [
+      "Very easy",
+      "Somewhat easy",
+      "Don't know",
+      "Somewhat difficult",
+      "Very difficult"
+    ],
+    "benefits": [
+      "No",
+      "Don't know",
+      "Yes"
+    ],
+    "care_options": [
+      "No",
+      "Not sure",
+      "Yes"
+    ],
+    "seek_help": [
+      "No",
+      "Don't know",
+      "Yes"
+    ],
+    "anonymity": [
+      "No",
+      "Don't know",
+      "Yes"
+    ],
+    "phys_health_consequence": [
+      "No",
+      "Maybe",
+      "Yes"
+    ],
+    "coworkers": [
+      "No",
+      "Some of them",
+      "Yes"
+    ],
+    "supervisor": [
+      "No",
+      "Some of them",
+      "Yes"
+    ],
+    "mental_health_interview": [
+      "No",
+      "Maybe",
+      "Yes"
+    ],
+    "phys_health_interview": [
+      "No",
+      "Maybe",
+      "Yes"
+    ]
+  },
+  "nominal_options": {
+    "Gender": [
+      "Male",
+      "Female",
+      "Other"
+    ],
+    "Country": [
+      "United States",
+      "United Kingdom",
+      "Canada",
+      "Germany",
+      "Netherlands",
+      "Ireland",
+      "Australia",
+      "France",
+      "Other"
+    ],
+    "tech_company": [
+      "Yes",
+      "No"
+    ],
+    "remote_work": [
+      "Yes",
+      "No"
+    ],
+    "self_employed": [
+      "No",
+      "Yes"
+    ]
+  },
+  "numeric_bounds": {
+    "Age": {
+      "min": 18,
+      "max": 70,
+      "default": 31
+    }
+  },
+  "best_classifier": "Gradient Boosting",
+  "best_regressor": "Gradient Boosting Regressor",
+  "best_classifier_metrics": {
+    "model": "Gradient Boosting",
+    "cv_f1_macro": 0.6094,
+    "test_accuracy": 0.628,
+    "test_precision_macro": 0.6075,
+    "test_recall_macro": 0.6049,
+    "test_f1_macro": 0.6051,
+    "test_roc_auc_ovr": 0.7873,
+    "best_params": "{\"model__learning_rate\": 0.06, \"model__max_depth\": 2, \"model__n_estimators\": 160, \"model__subsample\": 0.8}",
+    "confusion_matrix": "[[76, 15, 15], [17, 53, 13], [8, 25, 28]]"
+  },
+  "best_regressor_metrics": {
+    "model": "Gradient Boosting Regressor",
+    "cv_rmse": 1.8851,
+    "test_mae": 1.5472,
+    "test_rmse": 1.9585,
+    "test_r2": 0.4475,
+    "best_params": "{\"model__learning_rate\": 0.03, \"model__max_depth\": 2, \"model__n_estimators\": 160, \"model__subsample\": 0.8}"
+  },
+  "artifact_sizes_mb": {
+    "classifier_pipeline": 0.0845,
+    "regressor_pipeline": 0.0397
+  }
+}

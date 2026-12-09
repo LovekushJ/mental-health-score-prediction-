@@ -1,0 +1,4 @@
+model,cv_rmse,test_mae,test_rmse,test_r2,best_params
+Gradient Boosting Regressor,1.8851,1.5472,1.9585,0.4475,"{""model__learning_rate"": 0.03, ""model__max_depth"": 2, ""model__n_estimators"": 160, ""model__subsample"": 0.8}"
+Random Forest Regressor,1.892,1.5502,2.0193,0.4127,"{""model__max_depth"": 10, ""model__min_samples_leaf"": 6, ""model__n_estimators"": 150}"
+Linear Regression,1.9704,1.6007,2.0221,0.411,"{""model__fit_intercept"": true}"

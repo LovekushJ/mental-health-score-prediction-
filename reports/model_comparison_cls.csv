@@ -1,0 +1,6 @@
+model,cv_f1_macro,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,test_roc_auc_ovr,best_params,confusion_matrix
+Gradient Boosting,0.6094,0.628,0.6075,0.6049,0.6051,0.7873,"{""model__learning_rate"": 0.06, ""model__max_depth"": 2, ""model__n_estimators"": 160, ""model__subsample"": 0.8}","[[76, 15, 15], [17, 53, 13], [8, 25, 28]]"
+Random Forest,0.5955,0.612,0.5925,0.5841,0.5861,0.7896,"{""model__max_depth"": 10, ""model__min_samples_leaf"": 5, ""model__n_estimators"": 250}","[[78, 19, 9], [18, 49, 16], [7, 28, 26]]"
+Decision Tree,0.5757,0.592,0.6041,0.5667,0.5708,0.74,"{""model__criterion"": ""gini"", ""model__max_depth"": 4, ""model__min_samples_leaf"": 5}","[[70, 32, 4], [13, 55, 15], [3, 35, 23]]"
+Logistic Regression,0.5825,0.592,0.5712,0.5681,0.5684,0.7657,"{""model__C"": 0.5, ""model__class_weight"": null}","[[80, 18, 8], [27, 38, 18], [11, 20, 30]]"
+SVM (RBF/Linear),0.5966,0.588,0.5792,0.5583,0.5615,0.7652,"{""model__C"": 0.5, ""model__gamma"": ""scale"", ""model__kernel"": ""rbf""}","[[75, 25, 6], [21, 49, 13], [9, 29, 23]]"

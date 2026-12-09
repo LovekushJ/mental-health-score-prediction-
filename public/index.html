@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mental Health Score Prediction — Screening Aid</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div>
+        <span class="eyebrow">OSMI 2014 Workplace Survey ML Pipeline</span>
+        <h1>Mental Health Score Prediction</h1>
+        <p class="subtitle">
+          Estimate a 0–10 mental health risk score and Low / Medium / High screening tier
+          from workplace environment, support resources, and work-interference indicators.
+        </p>
+      </div>
+      <div class="disclaimer-pill" role="note">
+        <strong>Screening Aid Only:</strong> Not a medical or clinical diagnosis.
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section class="card form-card" aria-labelledby="form-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="form-heading">Workplace &amp; Wellbeing Survey</h2>
+          <p class="muted">Complete the 16 validated indicators below or load a sample profile.</p>
+        </div>
+        <div class="preset-bar">
+          <button type="button" class="btn-ghost" data-preset="low">Low-Risk Preset</button>
+          <button type="button" class="btn-ghost" data-preset="medium">Medium-Risk Preset</button>
+          <button type="button" class="btn-ghost" data-preset="high">High-Risk Preset</button>
+        </div>
+      </div>
+
+      <form id="prediction-form">
+        <fieldset class="group">
+          <legend>1. Demographics &amp; Company Context</legend>
+          <div class="fields-grid">
+            <label>
+              <span>Age (18–70)</span>
+              <input type="number" name="Age" min="18" max="70" value="31" required />
+            </label>
+            <label>
+              <span>Gender</span>
+              <select name="Gender">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              <span>Country</span>
+              <select name="Country">
+                <option value="United States">United States</option>
+                <option value="United Kingdom">United Kingdom</option>
+                <option value="Canada">Canada</option>
+                <option value="Germany">Germany</option>
+                <option value="Netherlands">Netherlands</option>
+                <option value="Ireland">Ireland</option>
+                <option value="Australia">Australia</option>
+                <option value="France">France</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              <span>Tech Company?</span>
+              <select name="tech_company">
+                <option value="Yes">Yes</option>
+                <option value="No">No</option>
+              </select>
+            </label>
+            <label>
+              <span>Company Size</span>
+              <select name="no_employees">
+                <option value="1-5">1-5</option>
+                <option value="6-25">6-25</option>
+                <option value="26-100" selected>26-100</option>
+                <option value="100-500">100-500</option>
+                <option value="500-1000">500-1000</option>
+                <option value="More than 1000">More than 1000</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>2. Work Interference &amp; Leave Access</legend>
+          <div class="fields-grid">
+            <label>
+              <span>Mental Health Interferes with Work</span>
+              <select name="work_interfere">
+                <option value="Never">Never</option>
+                <option value="Unknown">Not applicable / Unknown</option>
+                <option value="Rarely">Rarely</option>
+                <option value="Sometimes" selected>Sometimes</option>
+                <option value="Often">Often</option>
+              </select>
+            </label>
+            <label>
+              <span>Ease of Taking Medical Leave</span>
+              <select name="leave">
+                <option value="Very easy">Very easy</option>
+                <option value="Somewhat easy" selected>Somewhat easy</option>
+                <option value="Don't know">Don't know</option>
+                <option value="Somewhat difficult">Somewhat difficult</option>
+                <option value="Very difficult">Very difficult</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>3. Employer Benefits &amp; Support Resources</legend>
+          <div class="fields-grid">
+            <label>
+              <span>Mental Health Benefits Provided</span>
+              <select name="benefits">
+                <option value="Yes">Yes</option>
+                <option value="Don't know" selected>Don't know</option>
+                <option value="No">No</option>
+              </select>
+            </label>
+            <label>
+              <span>Know Care Options Available</span>
+              <select name="care_options">
+                <option value="Yes">Yes</option>
+                <option value="Not sure" selected>Not sure</option>
+                <option value="No">No</option>
+              </select>
+            </label>
+            <label>
+              <span>Employer Provides Help Resources</span>
+              <select name="seek_help">
+                <option value="Yes">Yes</option>
+                <option value="Don't know" selected>Don't know</option>
+                <option value="No">No</option>
+              </select>
+            </label>
+            <label>
+              <span>Anonymity Protected When Seeking Help</span>
+              <select name="anonymity">
+                <option value="Yes">Yes</option>
+                <option value="Don't know" selected>Don't know</option>
+                <option value="No">No</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>4. Workplace Culture &amp; Communication</legend>
+          <div class="fields-grid">
+            <label>
+              <span>Willing to Discuss with Supervisor(s)</span>
+              <select name="supervisor">
+                <option value="Yes" selected>Yes</option>
+                <option value="Some of them">Some of them</option>
+                <option value="No">No</option>
+              </select>
+            </label>
+            <label>
+              <span>Willing to Discuss with Coworkers</span>
+              <select name="coworkers">
+                <option value="Yes">Yes</option>
+                <option value="Some of them" selected>Some of them</option>
+                <option value="No">No</option>
+              </select>
+            </label>
+            <label>
+              <span>Negative Consequence for Physical Health?</span>
+              <select name="phys_health_consequence">
+                <option value="No" selected>No</option>
+                <option value="Maybe">Maybe</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </label>
+            <label>
+              <span>Bring Up Mental Health in Interview?</span>
+              <select name="mental_health_interview">
+                <option value="No" selected>No</option>
+                <option value="Maybe">Maybe</option>
+                <option value="Yes">Yes</option>
+              </select>
+            </label>
+            <label>
+              <span>Bring Up Physical Health in Interview?</span>
+              <select name="phys_health_interview">
+                <option value="Yes">Yes</option>
+                <option value="Maybe" selected>Maybe</option>
+                <option value="No">No</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="submit-row">
+          <button type="submit" id="submit-btn" class="btn-primary">
+            Estimate Mental Health Risk Score
+          </button>
+          <span id="status-msg" class="muted" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <aside class="card result-card" aria-labelledby="result-heading">
+      <h2 id="result-heading">Assessment Output</h2>
+
+      <div id="result-placeholder" class="placeholder">
+        <div class="placeholder-icon">~</div>
+        <p>Submit the survey form to generate a predicted 0–10 risk score, category, and tailored wellness guidance.</p>
+      </div>
+
+      <div id="result-content" class="hidden">
+        <div class="score-hero">
+          <div class="gauge-wrap">
+            <svg viewBox="0 0 120 120" class="gauge">
+              <circle cx="60" cy="60" r="50" class="gauge-bg"></circle>
+              <circle cx="60" cy="60" r="50" id="gauge-fill" class="gauge-fill"></circle>
+            </svg>
+            <div class="gauge-text">
+              <span id="score-value">--</span>
+              <small>/ 10</small>
+            </div>
+          </div>
+          <div>
+            <span class="muted label-sm">Estimated Risk Level</span>
+            <div id="risk-badge" class="badge">--</div>
+            <p id="model-caption" class="muted label-xs"></p>
+          </div>
+        </div>
+
+        <div class="prob-section">
+          <h3>Class Probabilities</h3>
+          <div class="prob-row">
+            <span>Low</span>
+            <div class="bar-track"><div id="bar-Low" class="bar-fill low"></div></div>
+            <span id="pct-Low" class="pct">0%</span>
+          </div>
+          <div class="prob-row">
+            <span>Medium</span>
+            <div class="bar-track"><div id="bar-Medium" class="bar-fill medium"></div></div>
+            <span id="pct-Medium" class="pct">0%</span>
+          </div>
+          <div class="prob-row">
+            <span>High</span>
+            <div class="bar-track"><div id="bar-High" class="bar-fill high"></div></div>
+            <span id="pct-High" class="pct">0%</span>
+          </div>
+        </div>
+
+        <div class="suggestion-box">
+          <h3>Proactive Wellness Suggestion</h3>
+          <p id="suggestion-text"></p>
+        </div>
+
+        <div class="disclaimer-box" role="alert">
+          <strong>Important Notice:</strong>
+          <span id="disclaimer-text"></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer container">
+    <p>
+      Mental Health Score Prediction &middot; Built on OSMI Mental Health in Tech Survey (2014) &middot;
+      Zero-leakage feature pipeline &middot; For educational &amp; early wellness screening only.
+    </p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
