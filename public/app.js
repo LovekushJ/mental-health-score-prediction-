@@ -85,7 +85,8 @@ form.addEventListener("submit", async (e) => {
   }
 
   try {
-    const res = await fetch("/api/predict", {
+    const apiBase = (window.API_BASE_URL || "").replace(/\/+$/, "");
+    const res = await fetch(`${apiBase}/api/predict`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),

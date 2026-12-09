@@ -167,15 +167,25 @@ Open `http://127.0.0.1:8000` in your browser. Interactive API docs are available
 
 ---
 
-## 9. How to Deploy to Vercel
+## 9. How to Deploy (Render Backend + Vercel Frontend)
 
-1. Ensure `requirements.txt` (minimal runtime packages: `fastapi`, `scikit-learn`, `numpy`, `pandas`, `joblib`), `vercel.json`, `api/index.py`, `public/`, `src/`, and `models/` are committed to GitHub.
-2. Install Vercel CLI (`npm i -g vercel`) or connect the GitHub repository in the Vercel Dashboard.
-3. Deploy from the project root:
-   ```bash
-   vercel --prod
-   ```
-   `vercel.json` serves static assets from `public/` at `/` and routes `/predict`, `/health`, and `/api/*` to `api/index.py`.
+### Option A: Backend on Render + Frontend on Vercel (Recommended)
+1. **Deploy the FastAPI backend on Render:**
+   - Go to [dashboard.render.com](https://dashboard.render.com/) → **New +** → **Web Service** (or **Blueprint** using `render.yaml`).
+   - Connect `LovekushJ/mental-health-score-prediction-`.
+   - Settings (auto-filled by `render.yaml`):
+     - **Runtime:** Python 3
+     - **Build Command:** `pip install -r requirements.txt`
+     - **Start Command:** `uvicorn api.index:app --host 0.0.0.0 --port $PORT`
+     - **Health Check Path:** `/health`
+   - Deploy and copy your Render URL (e.g., `https://mental-health-score-api.onrender.com`).
+2. **Connect & deploy the frontend on Vercel:**
+   - Set `window.API_BASE_URL = "https://mental-health-score-api.onrender.com";` in `public/config.js`, commit, and push to `main`.
+   - Go to [vercel.com/new](https://vercel.com/new), import `LovekushJ/mental-health-score-prediction-`, set **Root Directory** to `public` and **Framework Preset** to **Other**, and click **Deploy**.
+
+### Option B: Full-Stack Vercel Deployment
+1. Ensure `requirements.txt`, `vercel.json`, `api/index.py`, `public/`, `src/`, and `models/` are pushed to GitHub.
+2. Leave `window.API_BASE_URL = ""` in `public/config.js` and deploy from the project root (`vercel --prod`).
 
 ---
 
